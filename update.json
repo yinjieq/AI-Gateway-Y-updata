@@ -1,9 +1,9 @@
 {
-  "version": "0.9.33",
+  "version": "0.9.34",
   "minVersion": "0.9.9",
   "force": false,
   "downloadUrl": "https://github.com/yinjieq/AI-Gateway-Y/releases/latest",
-  "downloadName": "AI-Gateway-Setup-0.9.33.exe",
+  "downloadName": "AI-Gateway-Setup-0.9.34.exe",
   "publishedAt": "2026-11-29",
-  "notes": "0.9.33：相对 0.9.32 把「厂商渠道指纹校验」从 CodeBuddy 一家扩到所有原样转发客户端提示词的供应商。① 新增 Loomy 修复（400 Illegal API invocation from an unapproved channel）：Loomy 上游是 OpenAI 兼容协议、请求体原样转发，此前没有任何指纹改写，出站前现补一道闸。② 清除网关自己在请求头里自曝身份的两处：Dumate 的 UA 原带 deepseek-harness + 仓库地址 + dsh-dumate-provider，改为纯浏览器 UA；ChatGPT 的 UA 删掉 aigw-gateway 后缀、保留 codex_cli_rs 协议标识。③ 指纹规则搬到共享的 HostFingerprints.kt，CodeBuddy / Loomy / Raccoon / Dumate 四家共用一套，避免各写一份后规则漂移。边界：指纹闸只改请求体不改请求头，头里的身份词必须靠改常量消掉。"
+  "notes": "0.9.34：相对 0.9.33 补回上游已有、移植时漏掉的网关层风控提示词替换，并给出界面入口。此前指纹处理只有供应商级硬编码闸，只有 CodeBuddy/Loomy/Raccoon/Dumate 四家覆盖。新增的 PromptRiskRewriter 挂在出网主链路上，所有供应商都过，把 system 消息里被上游当成反代特征的固定句整句换成等义写法。它覆盖了此前完全裸奔的 antigravity/trae/chatgpt/minimax/doubao/custom；antigravity 命中后不是硬报错而是伪装 429 或直接降智，是 gemini/claude 的默认路由。规则按厂商分组可调、可自录，上游改检测词不用重新出包；并记录改写取证。「安全防护」卡新增总开关与内置预设开关。执行顺序固定为网关层先、供应商层后，避免两层互相抵消。测试 1077 条全绿。"
 }
