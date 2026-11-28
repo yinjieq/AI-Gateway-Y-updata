@@ -1,9 +1,9 @@
 {
-  "version": "0.9.32",
+  "version": "0.9.33",
   "minVersion": "0.9.9",
   "force": false,
   "downloadUrl": "https://github.com/yinjieq/AI-Gateway-Y/releases/latest",
-  "downloadName": "AI-Gateway-Setup-0.9.32.exe",
-  "publishedAt": "2026-11-24",
-  "notes": "0.9.32：修复 WorkBuddy / CodeBuddy 厂商指纹校验（400 Illegal API invocation from an unapproved channel）。DSH 注入的自我介绍句「You are a coding agent powered by the xxx model.」不含品牌词，原规则碰不到，导致整家厂商被判渠道校验失败；现按句式补三条指纹规则。codebuddy-cn/hy4flash-free 实测连续 10 次成功。"
+  "downloadName": "AI-Gateway-Setup-0.9.33.exe",
+  "publishedAt": "2026-11-29",
+  "notes": "0.9.33：相对 0.9.32 把「厂商渠道指纹校验」从 CodeBuddy 一家扩到所有原样转发客户端提示词的供应商。① 新增 Loomy 修复（400 Illegal API invocation from an unapproved channel）：Loomy 上游是 OpenAI 兼容协议、请求体原样转发，此前没有任何指纹改写，出站前现补一道闸。② 清除网关自己在请求头里自曝身份的两处：Dumate 的 UA 原带 deepseek-harness + 仓库地址 + dsh-dumate-provider，改为纯浏览器 UA；ChatGPT 的 UA 删掉 aigw-gateway 后缀、保留 codex_cli_rs 协议标识。③ 指纹规则搬到共享的 HostFingerprints.kt，CodeBuddy / Loomy / Raccoon / Dumate 四家共用一套，避免各写一份后规则漂移。边界：指纹闸只改请求体不改请求头，头里的身份词必须靠改常量消掉。"
 }
