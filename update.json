@@ -1,9 +1,9 @@
 {
-  "version": "0.9.34",
+  "version": "0.9.35",
   "minVersion": "0.9.9",
   "force": false,
   "downloadUrl": "https://github.com/yinjieq/AI-Gateway-Y/releases/latest",
-  "downloadName": "AI-Gateway-Setup-0.9.34.exe",
+  "downloadName": "AI-Gateway-Setup-0.9.35.exe",
   "publishedAt": "2026-11-29",
-  "notes": "0.9.34：相对 0.9.33 补回上游已有、移植时漏掉的网关层风控提示词替换，并给出界面入口。此前指纹处理只有供应商级硬编码闸，只有 CodeBuddy/Loomy/Raccoon/Dumate 四家覆盖。新增的 PromptRiskRewriter 挂在出网主链路上，所有供应商都过，把 system 消息里被上游当成反代特征的固定句整句换成等义写法。它覆盖了此前完全裸奔的 antigravity/trae/chatgpt/minimax/doubao/custom；antigravity 命中后不是硬报错而是伪装 429 或直接降智，是 gemini/claude 的默认路由。规则按厂商分组可调、可自录，上游改检测词不用重新出包；并记录改写取证。「安全防护」卡新增总开关与内置预设开关。执行顺序固定为网关层先、供应商层后，避免两层互相抵消。测试 1077 条全绿。"
+  "notes": "0.9.35：相对 0.9.34 做指纹命中词表去重，并修掉两条从未生效的规则。① 去重：8 条指纹此前在供应商层与网关层各写一份，改一处漏一处就静默失效（0.9.32 的 11128 正是这个形态）；现在新增 FingerprintTerms 作为命中文本单一来源，两层按 id 引用，只共享「命中什么」不共享「换成什么」——供应商层仍零宽打散且不可关，网关层仍整句等义替换且可按厂商调。② 修死规则：通用/Claude Code 身份声明的 pattern 少了 official、通用/主分支括注的 pattern 写成了替换后的等义写法，两条 pattern==replacement 永远空转，现在都能真正命中。供应商层出网行为与 0.9.34 逐字等价。测试 1091 条全绿（含黄金断言与突变验证）。"
 }
