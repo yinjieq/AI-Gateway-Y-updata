@@ -2,7 +2,7 @@
   "version": "0.9.39",
   "minVersion": "0.9.9",
   "force": false,
-  "downloadUrl": "https://github.com/yinjieq/AI-Gateway-Y-updata/releases/download/v0.9.39/AI-Gateway-Setup-0.9.39.exe",
+  "downloadUrl": "https://github.com/yinjieq/AI-Gateway-Y/releases/latest",
   "downloadName": "AI-Gateway-Setup-0.9.39.exe",
   "publishedAt": "2026-12-01",
   "notes": "0.9.39（相对 0.9.38）：① 修复显式 loomy/… 在 Loomy 无可用账号时被启发式切到 CodeBuddy、导致 11128 错误归因到 Loomy 的问题；现在直接返回明确的 no_healthy_account，其它供应商故障转移不变。② 宿主指纹改写弃用零宽空格，改为可见等义文本，并按消息角色收口。③ 补齐 WorkBuddy / CodeBuddy 的 DSH 身份句、Web GUI、@ 路径说明、Claude Code / Codex 与计费头特征。全量 1143 条测试通过。从 0.9.36 升级还包含 0.9.37/0.9.38 的 WorkBuddy 三身份与官方 CLI 渠道头补齐。"
