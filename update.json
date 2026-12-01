@@ -1,9 +1,9 @@
 {
-  "version": "0.9.36",
+  "version": "0.9.39",
   "minVersion": "0.9.9",
   "force": false,
   "downloadUrl": "https://github.com/yinjieq/AI-Gateway-Y/releases/latest",
-  "downloadName": "AI-Gateway-Setup-0.9.36.exe",
-  "publishedAt": "2026-11-29",
-  "notes": "0.9.36：把三处「安静地做错事」补上。① 流中断真正进入健康度记账：上游 2xx 之后把流掐断，以前每次都记成完美成功，而熔断器的 recordSuccess() 一上来就把失败计数清零，于是「记成功→流断记失败」变成 0→1→0→1 的振荡，连续失败永远攒不到阈值——实测 5 次连续中途掐断后两级熔断器都仍是 CLOSED。现在真流式路径把成功记账整体推迟到流真正结束：2xx 只证明「接得下」，答完了才叫成功。② 中断归因落地为 CLIENT_GONE / UPSTREAM_FAULT / UNKNOWN，在抛出点就地判定而不看异常文案；调用记录界面把上游中断标红、客户端断开保持黄色，归因不明仍显示「中断」不假装知道原因，用户按停止也不再记成供应商失败。③ 脱敏补齐身份证（GB 11643 校验位 + 省级码）、银行卡（Luhn）、手机号，位数对得上但校验不过的订单号/构建号保持原样——宁可漏也不误伤正常内容。④ 健康窗口落盘，重启后接着上一段样本算 TTFB / P95 / 失败 Top-N，按 7 天淘汰，写盘失败不影响转发。测试 1115 条全绿（146 suites / 0 failures）。"
+  "downloadName": "AI-Gateway-Setup-0.9.39.exe",
+  "publishedAt": "2026-12-01",
+  "notes": "0.9.39（相对 0.9.38）：① 修复显式 loomy/… 在 Loomy 无可用账号时被启发式切到 CodeBuddy、导致 11128 错误归因到 Loomy 的问题；现在直接返回明确的 no_healthy_account，其它供应商故障转移不变。② 宿主指纹改写弃用零宽空格，改为可见等义文本，并按消息角色收口。③ 补齐 WorkBuddy / CodeBuddy 的 DSH 身份句、Web GUI、@ 路径说明、Claude Code / Codex 与计费头特征。全量 1143 条测试通过。从 0.9.36 升级还包含 0.9.37/0.9.38 的 WorkBuddy 三身份与官方 CLI 渠道头补齐。"
 }
