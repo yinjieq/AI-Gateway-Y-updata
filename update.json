@@ -5,5 +5,5 @@
   "downloadUrl": "https://github.com/yinjieq/AI-Gateway-Y/releases/latest",
   "downloadName": "AI-Gateway-Setup-0.9.40.exe",
   "publishedAt": "2026-12-02",
-  "notes": "AI Gateway 0.9.40。详见仓库 CHANGELOG.md。"
+  "notes": "0.9.40（相对 0.9.39）：① 新增 Qoder 供应商——设备码登录（PKCE）、国内/国际双站点、COSY 私有签名、模型目录、额度与成长活动签到，凭证支持设备码 token 与 PAT。② 修复 Qoder 模型前缀 qoder-cn/qoder-intl 不被识别导致「模型不存在」。③ 修复「拉取模型目录」一家变慢就连带抹掉别家模型；部分失败保留上次目录，区域型供应商按区域保留。④ 修复 Qoder 排队信封（10605）被当成正常内容、连记 5 次失败把整个供应商熔断的问题，现在单独识别为 SOFT_RATE 并给出明确排队文案。⑤ 修复 Qoder 签到（旧 /daily-check-in 已停用，改走 /sash/api/v1/me/campaigns）。⑥ 修复打包 JRE 缺 java.net.http 导致安装后启动即 NoClassDefFoundError。⑦ 界面：模型目录表格撑到底、路由组添加成员加搜索、拓扑图按厂商数撑高、容量分布同高、模型按名称显示与搜索。全量 1178 条测试通过，安装包用自带精简 JRE 17 冒烟。"
 }
